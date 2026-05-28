@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women in Tech: Python & ML Foundations</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fcf9f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #d1495b;
+            text-align: center;
+            border-bottom: 2px solid #f0e6e6;
+            padding-bottom: 10px;
+        }
+        p.intro {
+            text-align: center;
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #fafafa;
+            border-left: 4px solid #edae49;
+            border-radius: 4px;
+        }
+        .question {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #00798c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #005a68;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+        }
+        .pass {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .fail {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Python & Machine Learning Foundations</h1>
+    <p class="intro">Welcome! Let's test your knowledge on Python basics, data visualization, and machine learning concepts. You need a score of over 70% to pass.</p>
+
+    <form id="quizForm">
+        <div class="question-block">
+            <div class="question">1. Why do we use Virtual Environments when starting a Python project?</div>
+            <label><input type="radio" name="q1" value="wrong"> To make Python run faster on older computers.</label>
+            <label><input type="radio" name="q1" value="correct"> To isolate project dependencies and avoid conflicts between different libraries.</label>
+            <label><input type="radio" name="q1" value="wrong"> To create a cloud backup of our code automatically.</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">2. In AI Philosophy, what is the main difference between Narrow AI and General AI?</div>
+            <label><input type="radio" name="q2" value="wrong"> Narrow AI only works on Windows, General AI works on all systems.</label>
+            <label><input type="radio" name="q2" value="wrong"> Narrow AI is physical robots, General AI is software.</label>
+            <label><input type="radio" name="q2" value="correct"> Narrow AI is trained for a specific task, while General AI would have human-level cognitive abilities.</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">3. When working with Data Visualization in Python, which library is considered the foundational standard for creating charts and graphs?</div>
+            <label><input type="radio" name="q3" value="wrong"> TensorFlow</label>
+            <label><input type="radio" name="q3" value="correct"> Matplotlib</label>
+            <label><input type="radio" name="q3" value="wrong"> Scikit-Learn</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">4. If you are analyzing a "Penguins Dataset" and create a Heat Map, what are you typically trying to visualize?</div>
+            <label><input type="radio" name="q4" value="correct"> The correlation or relationship strength between different numerical variables.</label>
+            <label><input type="radio" name="q4" value="wrong"> The exact geographic location where the penguins were found.</label>
+            <label><input type="radio" name="q4" value="wrong"> The timeline of when the data was collected.</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">5. You want to predict Helsinki Apartment Prices based on their square meter size. Which Machine Learning method is best suited for this?</div>
+            <label><input type="radio" name="q5" value="wrong"> Classification</label>
+            <label><input type="radio" name="q5" value="correct"> Linear Regression</label>
+            <label><input type="radio" name="q5" value="wrong"> Clustering</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">6. The Titanic Dataset is a famous beginner project used to predict whether a passenger survived (Yes/No). What type of ML problem is this?</div>
+            <label><input type="radio" name="q6" value="correct"> Classification</label>
+            <label><input type="radio" name="q6" value="wrong"> Regression</label>
+            <label><input type="radio" name="q6" value="wrong"> Unsupervised Learning</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">7. How do you write a comment in Python to leave notes for yourself or other developers?</div>
+            <label><input type="radio" name="q7" value="wrong"> // This is a comment</label>
+            <label><input type="radio" name="q7" value="wrong"> &lt;!-- This is a comment --&gt;</label>
+            <label><input type="radio" name="q7" value="correct"> # This is a comment</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">8. Which Python data structure is ordered, changeable, and allows duplicate members?</div>
+            <label><input type="radio" name="q8" value="correct"> A List (e.g., [1, 2, 3])</label>
+            <label><input type="radio" name="q8" value="wrong"> A Set (e.g., {1, 2, 3})</label>
+            <label><input type="radio" name="q8" value="wrong"> A Dictionary (e.g., {"name": "Anna"})</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">9. When using ML Tools and Methods, why do we split our dataset into a "Training Set" and a "Test Set"?</div>
+            <label><input type="radio" name="q9" value="wrong"> To save memory space on the computer.</label>
+            <label><input type="radio" name="q9" value="correct"> To evaluate how well our model performs on new, unseen data.</label>
+            <label><input type="radio" name="q9" value="wrong"> Because algorithms cannot process more than 100 rows at a time.</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">10. Which popular Python library is primarily used for loading, manipulating, and analyzing tabular data (like the Titanic dataset)?</div>
+            <label><input type="radio" name="q10" value="correct"> Pandas</label>
+            <label><input type="radio" name="q10" value="wrong"> NumPy</label>
+            <label><input type="radio" name="q10" value="wrong"> Seaborn</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">11. Which Python statement is used to execute a block of code repeatedly for every item in a sequence?</div>
+            <label><input type="radio" name="q11" value="wrong"> an if statement</label>
+            <label><input type="radio" name="q11" value="correct"> a for loop</label>
+            <label><input type="radio" name="q11" value="wrong"> a def statement</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question">12. If your Titanic survival model has an accuracy score of 0.82, what does this mean?</div>
+            <label><input type="radio" name="q12" value="wrong"> The model ran 82 times faster than average.</label>
+            <label><input type="radio" name="q12" value="wrong"> 82% of the data was used for training.</label>
+            <label><input type="radio" name="q12" value="correct"> The model predicted the correct outcome 82% of the time.</label>
+        </div>
+
+        <button type="button" onclick="calculateScore()">Submit Assessment</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateScore() {
+        const totalQuestions = 12;
+        let score = 0;
+        
+        // Loop through all 12 questions to check answers
+        for (let i = 1; i <= totalQuestions; i++) {
+            const radios = document.getElementsByName('q' + i);
+            for (let j = 0; j < radios.length; j++) {
+                if (radios[j].checked) {
+                    if (radios[j].value === 'correct') {
+                        score++;
+                    }
+                    break;
+                }
+            }
+        }
+
+        // Calculate percentage
+        const percentage = (score / totalQuestions) * 100;
+        const resultDiv = document.getElementById('result');
+        
+        resultDiv.style.display = 'block';
+
+        // Check if score is > 70% (which means at least 9/12 correct)
+        if (percentage > 70) {
+            resultDiv.className = 'pass';
+            resultDiv.innerHTML = `🎉 Winner! Congratulations! 🎉<br>You scored ${score} out of ${totalQuestions} (${percentage.toFixed(0)}%). You have a great grasp of Python and ML basics!`;
+        } else {
+            resultDiv.className = 'fail';
+            resultDiv.innerHTML = `Keep going! You scored ${score} out of ${totalQuestions} (${percentage.toFixed(0)}%).<br>Review your notes on the datasets and Python basics and try again. You've got this!`;
+        }
+    }
+</script>
+
+</body>
+</html>
